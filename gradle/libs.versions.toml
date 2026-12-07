@@ -8,7 +8,7 @@
 [versions]
 # Build tooling
 agp = "9.5.3"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 easylauncher = "6.4.1"
 detekt = "1.23.8"
 detektComposeRules = "0.4.28"
