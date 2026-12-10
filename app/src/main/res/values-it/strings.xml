@@ -262,6 +262,8 @@
     <string name="label_workgroup">Gruppo di lavoro</string>
     <string name="label_upnp_type">Tipo UPnP</string>
     <string name="label_web_interface">Interfaccia web</string>
+    <string name="discovered_via_arp_cache">Cache ARP</string>
+    <string name="discovered_via_manual">Manuale</string>
     <string name="ttl_hint_unix">%d (Linux/Android/iOS)</string>
     <string name="ttl_hint_windows">%d (Windows)</string>
     <string name="ttl_hint_network">%d (Router/Switch)</string>

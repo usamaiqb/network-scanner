@@ -263,6 +263,8 @@
     <string name="label_workgroup">工作组</string>
     <string name="label_upnp_type">UPnP 类型</string>
     <string name="label_web_interface">网页界面</string>
+    <string name="discovered_via_arp_cache">ARP 缓存</string>
+    <string name="discovered_via_manual">手动</string>
     <string name="ttl_hint_unix">%d (Linux/Android/iOS)</string>
     <string name="ttl_hint_windows">%d (Windows)</string>
     <string name="ttl_hint_network">%d (路由器/交换机)</string>

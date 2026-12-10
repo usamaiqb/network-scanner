@@ -97,6 +97,8 @@
     <string name="label_workgroup">گروه کاری</string>
     <string name="label_upnp_type">نوع UPnP</string>
     <string name="label_web_interface">رابط وب</string>
+    <string name="discovered_via_arp_cache">حافظه‌ی پنهان ARP</string>
+    <string name="discovered_via_manual">دستی</string>
 
     <!-- TTL-based OS hints -->
     <string name="ttl_hint_unix">%d (Linux/Android/iOS)</string>

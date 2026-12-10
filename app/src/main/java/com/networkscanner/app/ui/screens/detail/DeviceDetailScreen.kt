@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Edit
@@ -32,7 +33,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -40,7 +43,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
@@ -50,10 +55,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.networkscanner.app.R
+import com.networkscanner.app.data.DiscoveryMethod
 import com.networkscanner.app.ui.DeviceDetailViewModel
 import com.networkscanner.app.ui.MainViewModel
-import com.networkscanner.app.ui.expressive.CollapsingLargeTopBar
-import com.networkscanner.app.ui.expressive.rememberExpressiveScrollBehavior
+import com.networkscanner.app.ui.expressive.FadingTitleTopBar
 import com.networkscanner.app.ui.theme.StatusColors
 import com.networkscanner.app.util.NetworkUtils
 
@@ -83,23 +88,31 @@ fun DeviceDetailScreen(
         }
     }
 
-    val scrollBehavior = rememberExpressiveScrollBehavior()
+    val listState = rememberLazyListState()
+    // Window y of the bottom of the header's name, and of the top of the list. The bar
+    // shows the name once the header's copy has scrolled under it, so the name is never
+    // on screen twice. Once the header item leaves the list its callback stops, which is
+    // why the first-visible-item check is needed as well.
+    var nameBottomY by remember { mutableFloatStateOf(Float.MAX_VALUE) }
+    var listTopY by remember { mutableFloatStateOf(0f) }
+    val headerNameHidden by remember {
+        derivedStateOf { listState.firstVisibleItemIndex > 0 || nameBottomY <= listTopY }
+    }
     val haptics = LocalHapticFeedback.current
     val isScanning = deepScanState is DeviceDetailViewModel.DeepScanState.Scanning
     val isOnline = device?.isOnline == true
 
     Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
         topBar = {
-            CollapsingLargeTopBar(
-                title = device?.displayName ?: stringResource(R.string.device_details),
-                scrollBehavior = scrollBehavior,
+            FadingTitleTopBar(
+                // Same name the header shows, so a rename appears in both at once.
+                title = device?.let { customName ?: it.displayName }
+                    ?: stringResource(R.string.device_details),
+                // While loading there is no header, so the bar carries the title.
+                showTitle = device == null || headerNameHidden,
                 onNavigateBack = onNavigateBack,
-                navigateBackDescription = stringResource(R.string.cd_navigate_back),
-                // The title is a device name, not a literal: a long hostname would otherwise
-                // wrap and make the bar change height between devices.
-                titleMaxLines = 1
+                navigateBackDescription = stringResource(R.string.cd_navigate_back)
             )
         },
                 floatingActionButton = {
@@ -133,9 +146,11 @@ fun DeviceDetailScreen(
         }
         val dev = device!!
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
+                .padding(innerPadding)
+                .onGloballyPositioned { listTopY = it.positionInWindow().y },
             contentPadding = PaddingValues(
                 start = 16.dp,
                 end = 16.dp,
@@ -151,7 +166,8 @@ fun DeviceDetailScreen(
                         customName = customName,
                         customIconKey = customIconKey,
                         onEditName = { showEditNameDialog = true },
-                        onEditIcon = { showEditIconDialog = true }
+                        onEditIcon = { showEditIconDialog = true },
+                        onNameBottomChange = { nameBottomY = it }
                     )
                 }
 
@@ -226,9 +242,7 @@ fun DeviceDetailScreen(
                         }
                         row(
                             stringResource(R.string.label_discovered_via),
-                            dev.discoveredVia.name.replace("_", " ")
-                                .lowercase()
-                                .replaceFirstChar { it.uppercase() }
+                            discoveryMethodLabel(dev.discoveredVia)
                         )
                         rowIfPresent(
                             stringResource(R.string.label_upnp_type),
@@ -332,7 +346,8 @@ private fun DeviceHeaderCard(
     customName: String?,
     customIconKey: String?,
     onEditName: () -> Unit,
-    onEditIcon: () -> Unit
+    onEditIcon: () -> Unit,
+    onNameBottomChange: (Float) -> Unit = {}
 ) {
     val displayIcon = iconKeyToVector(customIconKey) ?: device.deviceType.icon
 
@@ -382,7 +397,12 @@ private fun DeviceHeaderCard(
         }
 
         // Name + edit pencil — the pencil doesn't affect text centering
-        Box(contentAlignment = Alignment.Center) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.onGloballyPositioned {
+                onNameBottomChange(it.boundsInWindow().bottom)
+            }
+        ) {
             Text(
                 text = customName ?: device.displayName,
                 style = MaterialTheme.typography.headlineSmall,
@@ -469,6 +489,18 @@ private fun ttlHint(ttl: Int): String = when (ttl) {
     255 -> stringResource(R.string.ttl_hint_network, ttl)
     else -> ttl.toString()
 }
+
+@Composable
+private fun discoveryMethodLabel(method: DiscoveryMethod): String = stringResource(
+    when (method) {
+        DiscoveryMethod.ARP_CACHE -> R.string.discovered_via_arp_cache
+        DiscoveryMethod.PING -> R.string.discovered_via_ping
+        DiscoveryMethod.MDNS -> R.string.discovered_via_mdns
+        DiscoveryMethod.SSDP -> R.string.discovered_via_ssdp
+        DiscoveryMethod.NETBIOS -> R.string.discovered_via_netbios
+        DiscoveryMethod.MANUAL -> R.string.discovered_via_manual
+    }
+)
 
 /**
  * Shortens a UPnP device URN ("urn:schemas-upnp-org:device:MediaRenderer:1") to its

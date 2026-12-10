@@ -96,6 +96,8 @@
     <string name="label_workgroup">Groupe de travail</string>
     <string name="label_upnp_type">Type UPnP</string>
     <string name="label_web_interface">Interface Web</string>
+    <string name="discovered_via_arp_cache">Cache ARP</string>
+    <string name="discovered_via_manual">Manuel</string>
 
     <!-- OS TTL -->
     <string name="ttl_hint_unix">%d (Linux/Android/iOS)</string>

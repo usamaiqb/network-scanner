@@ -261,6 +261,8 @@
     <string name="label_workgroup">مجموعة العمل</string>
     <string name="label_upnp_type">نوع UPnP</string>
     <string name="label_web_interface">واجهة الويب</string>
+    <string name="discovered_via_arp_cache">ذاكرة ARP</string>
+    <string name="discovered_via_manual">يدوي</string>
     <string name="ttl_hint_unix">%d (لينكس/أندرويد/iOS)</string>
     <string name="ttl_hint_windows">%d (ويندوز)</string>
     <string name="ttl_hint_network">%d (موجّه/مبدّل)</string>
