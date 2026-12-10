@@ -129,6 +129,7 @@ class NetworkScanner(private val context: Context) {
         val startTime = Date()
         discoveredDevices.clear()
 
+
         val networkInfo = NetworkUtils.getNetworkInfo(context, interfaceName)
             ?: return@withContext ScanResult(
                 devices = emptyList(),
@@ -251,6 +252,7 @@ class NetworkScanner(private val context: Context) {
         val portTimeoutMs = if (fullScan) FULL_SCAN_PORT_TIMEOUT_MS else PORT_TIMEOUT_MS
         val startTime = System.currentTimeMillis()
         val openPorts = mutableListOf<PortInfo>()
+
 
         try {
             // Phase 1: Port scanning
@@ -1145,7 +1147,9 @@ class NetworkScanner(private val context: Context) {
                                 modelName = description.modelName ?: existingSsdp.modelName,
                                 modelNumber = description.modelNumber ?: existingSsdp.modelNumber,
                                 serialNumber = description.serialNumber ?: existingSsdp.serialNumber,
-                                deviceType = description.deviceType ?: existingSsdp.deviceType
+                                deviceType = description.deviceType ?: existingSsdp.deviceType,
+                                presentationUrl = description.presentationUrl
+                                    ?: existingSsdp.presentationUrl
                             )
                         )
                     }
@@ -1175,12 +1179,27 @@ class NetworkScanner(private val context: Context) {
                 modelNumber = extractXmlTag(xml, "modelNumber"),
                 serialNumber = extractXmlTag(xml, "serialNumber"),
                 deviceType = extractXmlTag(xml, "deviceType"),
-                locationUrl = locationUrl
+                locationUrl = locationUrl,
+                presentationUrl = extractXmlTag(xml, "presentationURL")
+                    ?.let { resolvePresentationUrl(locationUrl, it) }
             )
         } catch (e: Exception) {
             null
         }
     }
+
+    /**
+     * presentationURL may be absolute or relative to the description's location
+     * ("/" is common). Only http(s) results are kept, since anything else can't be
+     * opened in a browser.
+     */
+    private fun resolvePresentationUrl(locationUrl: String, presentationUrl: String): String? =
+        try {
+            URL(URL(locationUrl), presentationUrl).toString()
+                .takeIf { it.startsWith("http://") || it.startsWith("https://") }
+        } catch (e: Exception) {
+            null
+        }
 
     private fun extractXmlTag(xml: String, tag: String): String? {
         val match = Regex("<$tag>([^<]*)</$tag>", RegexOption.IGNORE_CASE).find(xml)

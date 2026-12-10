@@ -214,7 +214,13 @@ data class SsdpDeviceInfo(
     val modelNumber: String? = null,
     val deviceType: String? = null,
     val locationUrl: String? = null,
-    val serialNumber: String? = null
+    val serialNumber: String? = null,
+    /**
+     * The device's own web page (UPnP presentationURL), resolved against [locationUrl].
+     * Unlike [locationUrl], which points at the machine-readable description XML, this
+     * is something a person can open in a browser.
+     */
+    val presentationUrl: String? = null
 ) : Parcelable {
     constructor(parcel: Parcel) : this(
         friendlyName = parcel.readString(),
@@ -223,7 +229,8 @@ data class SsdpDeviceInfo(
         modelNumber = parcel.readString(),
         deviceType = parcel.readString(),
         locationUrl = parcel.readString(),
-        serialNumber = parcel.readString()
+        serialNumber = parcel.readString(),
+        presentationUrl = parcel.readString()
     )
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
@@ -234,6 +241,7 @@ data class SsdpDeviceInfo(
         parcel.writeString(deviceType)
         parcel.writeString(locationUrl)
         parcel.writeString(serialNumber)
+        parcel.writeString(presentationUrl)
     }
 
     override fun describeContents(): Int = 0

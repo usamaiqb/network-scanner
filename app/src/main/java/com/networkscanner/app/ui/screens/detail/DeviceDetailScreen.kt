@@ -252,7 +252,7 @@ fun DeviceDetailScreen(
                             stringResource(R.string.label_workgroup),
                             dev.netBiosInfo?.workgroup
                         )
-                        ssdp?.locationUrl?.takeIf { it.isNotBlank() }?.let { url ->
+                        ssdp?.presentationUrl?.takeIf { it.isNotBlank() }?.let { url ->
                             custom {
                                 ClickableInfoRow(
                                     label = stringResource(R.string.label_web_interface),
