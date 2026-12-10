@@ -88,32 +88,16 @@ fun PortItem(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Port number badge
-        Badge(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-        ) {
-            // Sized to the widest port (five digits) so the service column lines up
-            // across rows. An invisible placeholder sets the width, which keeps it in
-            // step with the user's font scale where a fixed dp width would not.
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
-            ) {
-                Text(
-                    text = "00000",
-                    style = MaterialTheme.typography.labelLarge,
-                    fontFamily = FontFamily.Monospace,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.alpha(0f).clearAndSetSemantics { }
-                )
-                Text(
-                    text = portInfo.port.toString(),
-                    style = MaterialTheme.typography.labelLarge,
-                    fontFamily = FontFamily.Monospace,
-                    fontWeight = FontWeight.Bold
-                )
-            }
+        // A fixed slot as wide as a five-digit badge keeps the service column lined up
+        // across rows, while the badge itself hugs its number so "22" isn't swimming in
+        // a pill sized for "32400". The slot is an invisible five-digit badge rather than
+        // a dp width so it follows the user's font scale.
+        Box(contentAlignment = Alignment.Center) {
+            PortBadge(
+                text = "00000",
+                modifier = Modifier.alpha(0f).clearAndSetSemantics { }
+            )
+            PortBadge(text = portInfo.port.toString())
         }
 
         // Service name, version and raw banner
@@ -167,5 +151,22 @@ fun PortItem(
                 tint = MaterialTheme.colorScheme.primary
             )
         }
+    }
+}
+
+@Composable
+private fun PortBadge(text: String, modifier: Modifier = Modifier) {
+    Badge(
+        containerColor = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        modifier = modifier
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            fontFamily = FontFamily.Monospace,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
+        )
     }
 }
