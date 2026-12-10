@@ -6,12 +6,17 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.style.TextOverflow
 
 /**
@@ -88,5 +93,65 @@ fun CollapsingLargeTopBar(
             scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh
         ),
         scrollBehavior = scrollBehavior
+    )
+}
+
+/**
+ * A small top bar whose title only appears once the screen's own heading has scrolled
+ * under it.
+ *
+ * For screens that open on a header which already names the subject, such as the device
+ * detail screen: a large bar there repeats the name a few centimetres above itself. With
+ * this bar the header is the big title, and the bar picks the name up when the header
+ * leaves, the way contact and profile screens do. The caller decides [showTitle], since
+ * only it knows where its heading is.
+ *
+ * The title stays in the tree while hidden, so screen readers still announce it.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FadingTitleTopBar(
+    title: String,
+    showTitle: Boolean,
+    modifier: Modifier = Modifier,
+    onNavigateBack: (() -> Unit)? = null,
+    navigateBackDescription: String = "Back",
+    actions: @Composable () -> Unit = {}
+) {
+    val titleAlpha by animateFloatAsState(
+        targetValue = if (showTitle) 1f else 0f,
+        label = "topBarTitleAlpha"
+    )
+    // Matches CollapsingLargeTopBar: flush with the screen until content scrolls under.
+    val containerColor by animateColorAsState(
+        targetValue = if (showTitle) MaterialTheme.colorScheme.surfaceContainerHigh
+        else MaterialTheme.colorScheme.surfaceContainerLowest,
+        label = "topBarContainer"
+    )
+    TopAppBar(
+        modifier = modifier,
+        title = {
+            Text(
+                text = title,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.alpha(titleAlpha)
+            )
+        },
+        navigationIcon = {
+            if (onNavigateBack != null) {
+                IconButton(onClick = onNavigateBack) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = navigateBackDescription
+                    )
+                }
+            }
+        },
+        actions = { actions() },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = containerColor,
+            scrolledContainerColor = containerColor
+        )
     )
 }
