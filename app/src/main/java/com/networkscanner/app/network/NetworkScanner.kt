@@ -29,6 +29,7 @@ import com.networkscanner.app.util.DnsLookup
 import com.networkscanner.app.util.MacVendorLookup
 import com.networkscanner.app.util.NetworkUtils
 import com.networkscanner.app.util.PrivilegedNeighborSource
+import com.networkscanner.app.util.UpnpPresentationUrl
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.net.DatagramPacket
@@ -128,6 +129,7 @@ class NetworkScanner(private val context: Context) {
     suspend fun scan(interfaceName: String? = null): ScanResult = withContext(scope.coroutineContext) {
         val startTime = Date()
         discoveredDevices.clear()
+
 
         val networkInfo = NetworkUtils.getNetworkInfo(context, interfaceName)
             ?: return@withContext ScanResult(
@@ -251,6 +253,7 @@ class NetworkScanner(private val context: Context) {
         val portTimeoutMs = if (fullScan) FULL_SCAN_PORT_TIMEOUT_MS else PORT_TIMEOUT_MS
         val startTime = System.currentTimeMillis()
         val openPorts = mutableListOf<PortInfo>()
+
 
         try {
             // Phase 1: Port scanning
@@ -1145,7 +1148,9 @@ class NetworkScanner(private val context: Context) {
                                 modelName = description.modelName ?: existingSsdp.modelName,
                                 modelNumber = description.modelNumber ?: existingSsdp.modelNumber,
                                 serialNumber = description.serialNumber ?: existingSsdp.serialNumber,
-                                deviceType = description.deviceType ?: existingSsdp.deviceType
+                                deviceType = description.deviceType ?: existingSsdp.deviceType,
+                                presentationUrl = description.presentationUrl
+                                    ?: existingSsdp.presentationUrl
                             )
                         )
                     }
@@ -1175,7 +1180,8 @@ class NetworkScanner(private val context: Context) {
                 modelNumber = extractXmlTag(xml, "modelNumber"),
                 serialNumber = extractXmlTag(xml, "serialNumber"),
                 deviceType = extractXmlTag(xml, "deviceType"),
-                locationUrl = locationUrl
+                locationUrl = locationUrl,
+                presentationUrl = UpnpPresentationUrl.from(xml, locationUrl)
             )
         } catch (e: Exception) {
             null
