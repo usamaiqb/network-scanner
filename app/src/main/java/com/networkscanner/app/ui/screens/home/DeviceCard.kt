@@ -57,8 +57,14 @@ fun DeviceCard(
     // device lost it, or a recycled lazy-list slot had shown one), that check
     // kept reporting multi-line, leaving one-line rows stuck at the taller,
     // top-aligned three-line size. Here the variant follows the data instead.
-    val threeLine = device.vendor != null
-    val verticalPadding = if (threeLine) 12.dp else 8.dp
+    val lines = SupportingLines.of(device)
+    val lineCount = 1 + lines.count
+    val minHeight = when (lineCount) {
+        1 -> 56.dp
+        2 -> 72.dp
+        else -> 88.dp
+    }
+    val verticalPadding = if (lineCount == 3) 12.dp else 8.dp
 
     val haptics = LocalHapticFeedback.current
     Row(
@@ -69,9 +75,11 @@ fun DeviceCard(
                 onClick()
             }
             .semantics(mergeDescendants = true) { contentDescription = description }
-            .heightIn(min = if (threeLine) 88.dp else 72.dp)
+            .heightIn(min = minHeight)
             .padding(start = 16.dp, end = 16.dp, top = verticalPadding, bottom = verticalPadding),
-        verticalAlignment = if (threeLine) Alignment.Top else Alignment.CenterVertically
+        // Centered at every height so the icon and latency badge sit on the same line
+        // down a list that mixes one-, two- and three-line rows.
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Box(contentAlignment = Alignment.BottomEnd) {
             Box(
@@ -125,26 +133,9 @@ fun DeviceCard(
                     }
                 }
             }
-            Text(
-                text = buildString {
-                    append(device.ipAddress)
-                    device.macAddress?.let { append("  \u2022  ${it.uppercase()}") }
-                },
-                fontFamily = FontFamily.Monospace,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            device.vendor?.let {
-                Text(
-                    text = it,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
+            lines.ip?.let { SupportingLine(text = it, monospace = true) }
+            lines.vendor?.let { SupportingLine(text = it, monospace = false) }
+            lines.mac?.let { SupportingLine(text = it, monospace = true) }
         }
 
         if (device.isOnline) {
@@ -156,4 +147,38 @@ fun DeviceCard(
             }
         }
     }
+}
+
+/**
+ * The lines under a card's name. They skip whatever the name already says: no IP
+ * line when the name is the IP, and the MAC in place of the vendor when the name
+ * was built from the vendor. The vendor is looked up from the MAC, so showing both
+ * adds little here; the detail screen has the full set.
+ */
+private class SupportingLines(val ip: String?, val vendor: String?, val mac: String?) {
+    val count: Int get() = listOfNotNull(ip, vendor ?: mac).size
+
+    companion object {
+        fun of(device: Device): SupportingLines {
+            val vendor = device.vendor
+                ?.takeUnless { device.displayName.contains(it, ignoreCase = true) }
+            return SupportingLines(
+                ip = device.ipAddress.takeIf { it != device.displayName },
+                vendor = vendor,
+                mac = device.macAddress?.uppercase()?.takeIf { vendor == null }
+            )
+        }
+    }
+}
+
+@Composable
+private fun SupportingLine(text: String, monospace: Boolean) {
+    Text(
+        text = text,
+        fontFamily = if (monospace) FontFamily.Monospace else null,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+    )
 }
