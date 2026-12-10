@@ -99,6 +99,14 @@
     <string name="label_upnp_type">UPnP Type</string>
     <string name="label_web_interface">Web Interface</string>
 
+    <!-- Discovery methods, shown in the "Discovered via" row -->
+    <string name="discovered_via_arp_cache">ARP cache</string>
+    <string name="discovered_via_ping">Ping</string>
+    <string name="discovered_via_mdns" translatable="false">mDNS</string>
+    <string name="discovered_via_ssdp" translatable="false">SSDP</string>
+    <string name="discovered_via_netbios" translatable="false">NetBIOS</string>
+    <string name="discovered_via_manual">Manual</string>
+
     <!-- TTL-based OS hints -->
     <string name="ttl_hint_unix">%d (Linux/Android/iOS)</string>
     <string name="ttl_hint_windows">%d (Windows)</string>

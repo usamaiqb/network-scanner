@@ -50,6 +50,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.networkscanner.app.R
+import com.networkscanner.app.data.DiscoveryMethod
 import com.networkscanner.app.ui.DeviceDetailViewModel
 import com.networkscanner.app.ui.MainViewModel
 import com.networkscanner.app.ui.expressive.CollapsingLargeTopBar
@@ -226,9 +227,7 @@ fun DeviceDetailScreen(
                         }
                         row(
                             stringResource(R.string.label_discovered_via),
-                            dev.discoveredVia.name.replace("_", " ")
-                                .lowercase()
-                                .replaceFirstChar { it.uppercase() }
+                            discoveryMethodLabel(dev.discoveredVia)
                         )
                         rowIfPresent(
                             stringResource(R.string.label_upnp_type),
@@ -469,6 +468,18 @@ private fun ttlHint(ttl: Int): String = when (ttl) {
     255 -> stringResource(R.string.ttl_hint_network, ttl)
     else -> ttl.toString()
 }
+
+@Composable
+private fun discoveryMethodLabel(method: DiscoveryMethod): String = stringResource(
+    when (method) {
+        DiscoveryMethod.ARP_CACHE -> R.string.discovered_via_arp_cache
+        DiscoveryMethod.PING -> R.string.discovered_via_ping
+        DiscoveryMethod.MDNS -> R.string.discovered_via_mdns
+        DiscoveryMethod.SSDP -> R.string.discovered_via_ssdp
+        DiscoveryMethod.NETBIOS -> R.string.discovered_via_netbios
+        DiscoveryMethod.MANUAL -> R.string.discovered_via_manual
+    }
+)
 
 /**
  * Shortens a UPnP device URN ("urn:schemas-upnp-org:device:MediaRenderer:1") to its
