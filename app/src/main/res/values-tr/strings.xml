@@ -97,6 +97,8 @@
     <string name="label_workgroup">Çalışma Grubu</string>
     <string name="label_upnp_type">UPnP Türü</string>
     <string name="label_web_interface">Web Arayüzü</string>
+    <string name="discovered_via_arp_cache">ARP önbelleği</string>
+    <string name="discovered_via_manual">Manuel</string>
 
     <!-- TTL tabanlı işletim sistemi ipuçları -->
     <string name="ttl_hint_unix">%d (Linux/Android/iOS)</string>

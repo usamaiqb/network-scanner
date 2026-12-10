@@ -243,6 +243,8 @@
     <string name="label_workgroup">Рабочая группа</string>
     <string name="label_upnp_type">Тип UPnP</string>
     <string name="label_web_interface">Веб-интерфейс</string>
+    <string name="discovered_via_arp_cache">ARP-кеш</string>
+    <string name="discovered_via_manual">Вручную</string>
     <string name="ttl_hint_unix">%d (Linux/Android/iOS)</string>
     <string name="ttl_hint_windows">%d (Windows)</string>
     <string name="ttl_hint_network">%d (Маршрутизатор/Коммутатор)</string>

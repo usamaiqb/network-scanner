@@ -96,6 +96,8 @@
     <string name="label_workgroup">Grup de lucru</string>
     <string name="label_upnp_type">Tip UPnP</string>
     <string name="label_web_interface">Interfață web</string>
+    <string name="discovered_via_arp_cache">Memoria cache ARP</string>
+    <string name="discovered_via_manual">Manual</string>
 
     <!-- TTL-based OS hints -->
     <string name="ttl_hint_unix">%d (Linux/Android/iOS)</string>

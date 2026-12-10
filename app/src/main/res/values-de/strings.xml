@@ -96,6 +96,8 @@
     <string name="label_workgroup">Arbeitsgruppe</string>
     <string name="label_upnp_type">UPnP-Typ</string>
     <string name="label_web_interface">Weboberfläche</string>
+    <string name="discovered_via_arp_cache">ARP-Cache</string>
+    <string name="discovered_via_manual">Manuell</string>
 
     <!-- TTL-basierte Betriebssystem-Hinweise -->
     <string name="ttl_hint_unix">%d (Linux/Android/iOS)</string>
