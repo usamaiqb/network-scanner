@@ -29,6 +29,7 @@ import com.networkscanner.app.util.DnsLookup
 import com.networkscanner.app.util.MacVendorLookup
 import com.networkscanner.app.util.NetworkUtils
 import com.networkscanner.app.util.PrivilegedNeighborSource
+import com.networkscanner.app.util.UpnpPresentationUrl
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.net.DatagramPacket
@@ -1180,26 +1181,12 @@ class NetworkScanner(private val context: Context) {
                 serialNumber = extractXmlTag(xml, "serialNumber"),
                 deviceType = extractXmlTag(xml, "deviceType"),
                 locationUrl = locationUrl,
-                presentationUrl = extractXmlTag(xml, "presentationURL")
-                    ?.let { resolvePresentationUrl(locationUrl, it) }
+                presentationUrl = UpnpPresentationUrl.from(xml, locationUrl)
             )
         } catch (e: Exception) {
             null
         }
     }
-
-    /**
-     * presentationURL may be absolute or relative to the description's location
-     * ("/" is common). Only http(s) results are kept, since anything else can't be
-     * opened in a browser.
-     */
-    private fun resolvePresentationUrl(locationUrl: String, presentationUrl: String): String? =
-        try {
-            URL(URL(locationUrl), presentationUrl).toString()
-                .takeIf { it.startsWith("http://") || it.startsWith("https://") }
-        } catch (e: Exception) {
-            null
-        }
 
     private fun extractXmlTag(xml: String, tag: String): String? {
         val match = Regex("<$tag>([^<]*)</$tag>", RegexOption.IGNORE_CASE).find(xml)
