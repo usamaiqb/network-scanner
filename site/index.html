@@ -1,0 +1,188 @@
+<!doctype html>
+<!-- Static landing page. pages.yml adds store assets and renders PRIVACY_POLICY.md into privacy.html. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5fafb">
+  <title>Network Scanner — See what’s on your Wi-Fi</title>
+  <meta name="description" content="Find devices on your local network, see their IP addresses and open ports, and get useful device details. Free, open source, and private by design.">
+  <link rel="canonical" href="https://usamaiqb.github.io/network-scanner/">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:FILL,opsz,wght@0,24,500&icon_names=arrow_back,check_circle,cloud_off,devices_other,download,laptop,open_in_new,print,radar,refresh,router,settings_ethernet,shield_lock,smartphone,speaker,tablet,tune,tv,visibility_off&display=block" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Network Scanner — See what’s on your Wi-Fi">
+  <meta property="og:description" content="A clear view of the devices on your local network. Free, open source, and private by design.">
+  <meta property="og:url" content="https://usamaiqb.github.io/network-scanner/">
+  <meta property="og:image" content="https://usamaiqb.github.io/network-scanner/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Network Scanner",
+    "operatingSystem": "Android 8.0 or later",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "A privacy-focused Android app for discovering devices and open ports on your local network.",
+    "url": "https://usamaiqb.github.io/network-scanner/",
+    "image": "https://usamaiqb.github.io/network-scanner/icon.png",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Network Scanner home">
+        <img src="icon.png" width="40" height="40" alt="">
+        <span>Network <strong>Scanner</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="nav-secondary" href="#features">Features</a>
+        <a class="nav-secondary" href="#screenshots">App preview</a>
+        <a class="nav-secondary" href="#privacy">Privacy</a>
+        <a class="nav-github" href="https://github.com/usamaiqb/network-scanner" aria-label="View source on GitHub">GitHub <span class="material-symbols-rounded" aria-hidden="true">open_in_new</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR LOCAL NETWORK, MADE CLEAR</p>
+        <h1 id="hero-title">See what’s on<br>your <span>Wi-Fi.</span></h1>
+        <p class="hero-lede">Find the devices on your network, see what they are, and take a closer look when you need to.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://play.google.com/store/apps/details?id=com.networkscanner.app">
+            <span class="material-symbols-rounded" aria-hidden="true">download</span>
+            Get it on Google Play
+          </a>
+          <a class="button button-secondary" href="https://f-droid.org/packages/com.networkscanner.app/">F-Droid <span class="material-symbols-rounded" aria-hidden="true">open_in_new</span></a>
+        </div>
+        <div class="hero-proof" aria-label="App highlights">
+          <span><i class="proof-check material-symbols-rounded" aria-hidden="true">check_circle</i> Free &amp; open source</span>
+          <span><i class="proof-check material-symbols-rounded" aria-hidden="true">check_circle</i> No ads or tracking</span>
+          <span><i class="proof-check material-symbols-rounded" aria-hidden="true">check_circle</i> Data stays on your phone</span>
+        </div>
+      </div>
+
+      <div class="scan-demo" aria-label="Illustration of a sample local network scan">
+        <div class="demo-topline">
+          <span class="demo-label"><span class="live-dot"></span> NETWORK OVERVIEW</span>
+          <span class="demo-range">192.168.1.0/24</span>
+        </div>
+        <div class="topology" aria-hidden="true">
+          <svg class="topology-lines" viewBox="0 0 560 220" preserveAspectRatio="none">
+            <path d="M280 106 101 48M280 106 461 48M280 106 90 166M280 106 469 166M280 106 185 198M280 106 376 198" />
+            <path class="line-dash" d="M280 106 101 48M280 106 461 48M280 106 90 166M280 106 469 166M280 106 185 198M280 106 376 198" />
+          </svg>
+          <div class="router-node">
+            <span class="router-rings"><i></i><i></i></span>
+            <span class="router-icon material-symbols-rounded" aria-hidden="true">router</span>
+            <span class="router-caption">YOUR ROUTER</span>
+          </div>
+          <div class="device-node node-tv found"><span class="node-glyph material-symbols-rounded" aria-hidden="true">tv</span><span>TV</span></div>
+          <div class="device-node node-phone found"><span class="node-glyph material-symbols-rounded" aria-hidden="true">smartphone</span><span>Phone</span></div>
+          <div class="device-node node-laptop found"><span class="node-glyph material-symbols-rounded" aria-hidden="true">laptop</span><span>Laptop</span></div>
+          <div class="device-node node-printer found"><span class="node-glyph material-symbols-rounded" aria-hidden="true">print</span><span>Printer</span></div>
+          <div class="device-node node-speaker found"><span class="node-glyph material-symbols-rounded" aria-hidden="true">speaker</span><span>Speaker</span></div>
+          <div class="device-node node-tablet found"><span class="node-glyph material-symbols-rounded" aria-hidden="true">tablet</span><span>Tablet</span></div>
+          <div class="scan-sweep"></div>
+        </div>
+        <div class="demo-summary">
+          <div><span class="summary-number" id="device-count">6</span><span class="summary-label">devices found</span></div>
+          <span class="summary-separator"></span>
+          <div class="summary-online" id="scan-response-status"><span class="online-dot"></span><span id="scan-response-label">All responding</span></div>
+          <button class="replay-button" id="replay-scan" type="button" aria-label="Replay sample network scan">
+            <span class="material-symbols-rounded" aria-hidden="true">refresh</span>
+            <span class="replay-label">Replay scan</span>
+          </button>
+        </div>
+        <span class="sr-only" id="scan-live-status" role="status" aria-live="polite" aria-atomic="true">Sample scan complete. 6 devices found.</span>
+        <p class="demo-caption">A sample network preview · Your scan runs on your device</p>
+      </div>
+    </section>
+
+    <section class="feature-band" id="features" aria-labelledby="features-title">
+      <div class="wrap section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">A CLEARER PICTURE</p>
+          <h2 id="features-title">From “what’s connected?”<br>to useful answers.</h2>
+          <p>Start with the whole network. Open any device for the details you need.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card feature-wide">
+            <div class="feature-icon icon-signal" aria-hidden="true"><span class="material-symbols-rounded">radar</span></div>
+            <div><h3>Find devices around you</h3><p>Combine network discovery methods to find phones, computers, TVs, printers, and more on your local network.</p><span class="feature-meta">Ping · ARP · mDNS · UPnP</span></div>
+            <div class="mini-map" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><span></span><span></span><span></span></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon icon-details" aria-hidden="true"><span class="material-symbols-rounded">devices_other</span></div>
+            <h3>Know what you found</h3><p>See IP addresses, hostnames, device types, and response times in one readable list.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon icon-ports" aria-hidden="true"><span class="material-symbols-rounded">settings_ethernet</span></div>
+            <h3>Inspect open ports</h3><p>Run a deeper scan to check common ports, or sweep all 65,535 ports when you need the full picture.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon icon-custom" aria-hidden="true"><span class="material-symbols-rounded">tune</span></div>
+            <h3>Make it yours</h3><p>Rename devices, pick icons, choose a network interface, and tailor the ports you probe.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon icon-local" aria-hidden="true"><span class="material-symbols-rounded">shield_lock</span></div>
+            <h3>Private by design</h3><p>Scans and results stay on your phone. No accounts, ads, analytics, or external servers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="screens-section wrap" id="screenshots" aria-labelledby="screens-title">
+      <div class="screens-heading">
+        <div><p class="eyebrow">TAKE A CLOSER LOOK</p><h2 id="screens-title">A network view that makes sense.</h2></div>
+        <p>Quick to scan. Easy to explore. Detailed when you need it.</p>
+      </div>
+      <div class="screenshots">
+        <figure><div class="shot-frame"><img src="screenshots/1.png" width="1080" height="2400" loading="lazy" decoding="async" alt="Network Scanner home screen showing the local network and scan control"></div><figcaption><span>01</span> Start a scan</figcaption></figure>
+        <figure><div class="shot-frame"><img src="screenshots/2.png" width="1080" height="2400" loading="lazy" decoding="async" alt="List of discovered devices with their names, IP addresses, and status"></div><figcaption><span>02</span> See connected devices</figcaption></figure>
+        <figure><div class="shot-frame"><img src="screenshots/3.png" width="1080" height="2400" loading="lazy" decoding="async" alt="Device details including its IP address and network information"></div><figcaption><span>03</span> Explore device details</figcaption></figure>
+        <figure><div class="shot-frame"><img src="screenshots/4.png" width="1080" height="2400" loading="lazy" decoding="async" alt="Open ports and service details found by a device scan"></div><figcaption><span>04</span> Inspect open ports</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="privacy-section" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap privacy-inner">
+        <div class="privacy-copy"><p class="eyebrow">YOUR NETWORK STAYS YOURS</p><h2 id="privacy-title">The scan stays on your phone.</h2><p>Network Scanner talks to devices on your local network to find them. It doesn’t send scan results to a server or track how you use the app.</p><a class="text-link" href="privacy.html">Read the full privacy policy</a></div>
+        <div class="privacy-facts"><div><span class="fact-symbol material-symbols-rounded" aria-hidden="true">cloud_off</span><span>No external scan server</span></div><div><span class="fact-symbol material-symbols-rounded" aria-hidden="true">visibility_off</span><span>No ads or analytics</span></div><div><span class="fact-symbol material-symbols-rounded" aria-hidden="true">smartphone</span><span>Results stay on device</span></div></div>
+      </div>
+    </section>
+
+    <section class="details-section wrap" aria-label="Compatibility and permissions">
+      <div class="detail-cell"><span class="detail-kicker">ANDROID</span><strong>Android 8.0+</strong><span>Works on Android phones and tablets</span></div>
+      <div class="detail-cell"><span class="detail-kicker">NETWORK</span><strong>Wi-Fi, Ethernet, or VPN</strong><span>Scan the network you’re connected to</span></div>
+      <div class="detail-cell"><span class="detail-kicker">PERMISSIONS</span><strong>Local network access</strong><span>Android 16+ requires Nearby Wi-Fi Devices permission to scan</span></div>
+      <div class="detail-cell"><span class="detail-kicker">LICENSE</span><strong>GPL-3.0</strong><span>Free and open source</span></div>
+    </section>
+
+    <section class="download-section" id="download" aria-labelledby="download-title">
+      <div class="wrap download-inner">
+        <div class="download-copy"><p class="eyebrow">YOUR NETWORK, IN FOCUS</p><h2 id="download-title">Take a look around.</h2><p>Get a clear view of the devices connected to your network.</p></div>
+        <div class="download-actions"><a class="button button-light" href="https://play.google.com/store/apps/details?id=com.networkscanner.app"><span class="material-symbols-rounded" aria-hidden="true">download</span>Google Play</a><a class="button button-outline-light" href="https://f-droid.org/packages/com.networkscanner.app/">Get it on F-Droid <span class="material-symbols-rounded" aria-hidden="true">open_in_new</span></a><a class="release-link" href="https://github.com/usamaiqb/network-scanner/releases">Or download the APK from GitHub</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="#top"><img src="icon.png" width="32" height="32" alt=""><span>Network <strong>Scanner</strong></span></a>
+      <p>Made for your local network. <span>Open source under GPL-3.0.</span></p>
+      <nav aria-label="Footer navigation"><a href="https://github.com/usamaiqb/network-scanner">Source</a><a href="https://github.com/usamaiqb/network-scanner/issues">Issues</a><a href="privacy.html">Privacy</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
