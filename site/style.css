@@ -144,7 +144,7 @@ h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.12; letter-spacing: -.055
 .screens-heading > p { max-width: 290px; font-size: 14px; }
 .screenshots { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 19px; }
 .screenshots figure { min-width: 0; margin: 0; }
-.shot-frame { overflow: hidden; aspect-ratio: 9 / 17.7; padding: 7px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface-soft); box-shadow: 0 8px 25px rgb(14 50 55 / 5%); }
+.shot-frame { overflow: hidden; aspect-ratio: 9 / 20; padding: 7px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface-soft); box-shadow: 0 8px 25px rgb(14 50 55 / 5%); }
 .shot-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 14px; }
 .screenshots figcaption { padding: 13px 4px 0; font-size: 12px; font-weight: 600; }
 .screenshots figcaption span { color: var(--teal); font: 10px var(--mono); margin-right: 8px; }

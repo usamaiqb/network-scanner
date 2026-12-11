@@ -1,5 +1,7 @@
 name: Deploy website
 
+# Publishes the static site, copies the app icon/social preview/screenshots, and renders
+# PRIVACY_POLICY.md into privacy.html. Repository Settings → Pages → Source must be GitHub Actions.
 on:
   push:
     branches: [ main ]
@@ -7,11 +9,7 @@ on:
       - 'site/**'
       - 'PRIVACY_POLICY.md'
       - 'assets/social-preview.png'
-      - 'fastlane/metadata/android/en-US/images/icon.png'
-      - 'fastlane/metadata/android/en-US/images/phoneScreenshots/1.png'
-      - 'fastlane/metadata/android/en-US/images/phoneScreenshots/2.png'
-      - 'fastlane/metadata/android/en-US/images/phoneScreenshots/3.png'
-      - 'fastlane/metadata/android/en-US/images/phoneScreenshots/4.png'
+      - 'fastlane/metadata/android/en-US/images/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -26,18 +24,19 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Assemble website
         run: |
+          IMAGES=fastlane/metadata/android/en-US/images
           mkdir -p _site/screenshots
-          cp site/index.html site/privacy.html site/style.css site/script.js _site/
+          cp -r site/. _site/
           cp assets/social-preview.png _site/social-preview.png
-          cp fastlane/metadata/android/en-US/images/icon.png _site/icon.png
-          cp fastlane/metadata/android/en-US/images/phoneScreenshots/{1,2,3,4}.png _site/screenshots/
+          cp "$IMAGES"/icon.png _site/icon.png
+          cp "$IMAGES"/phoneScreenshots/{1,2,3,4}.png _site/screenshots/
 
       - name: Convert the privacy policy
         run: |
@@ -56,6 +55,7 @@ jobs:
           page.write_text(html.replace(marker, policy), encoding="utf-8")
           PY
 
+      # Preserve the uppercase address used by the Play listing before the site had a page.
       - name: Keep the privacy policy's existing address
         run: cp _site/privacy.html _site/PRIVACY_POLICY.html
 
@@ -69,7 +69,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build
     permissions:
       pages: write
