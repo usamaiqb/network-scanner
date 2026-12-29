@@ -94,7 +94,7 @@
     <string name="label_friendly_name">Przyjazna nazwa</string>
     <string name="label_model">Model</string>
     <string name="label_serial_number">Numer seryjny</string>
-    <string name="label_os_hint">Sugerowany system (TTL)</string>
+    <string name="label_os_hint">System (TTL)</string>
     <string name="label_workgroup">Grupa robocza</string>
     <string name="label_upnp_type">Typ UPnP</string>
     <string name="label_web_interface">Interfejs Webowy</string>
