@@ -46,4 +46,3 @@ jobs:
       # every PR instead of only at tag-cut time.
       - name: Build release APK (unsigned, validates R8)
         run: ./gradlew assembleRelease
-
