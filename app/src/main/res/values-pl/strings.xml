@@ -152,7 +152,7 @@
     <!-- Appearance Preferences -->
     <string name="pref_theme_title">Motyw</string>
     <string name="pref_language_title">Język</string>
-    <string name="language_system_default">Domyślne systemowe</string>
+    <string name="language_system_default">Systemowy</string>
     <string name="pref_dynamic_colors_title">Dynamiczne kolory</string>
     <string name="pref_dynamic_colors_summary">Użyj kolorów twojej tapety (Android 12+)</string>
 
