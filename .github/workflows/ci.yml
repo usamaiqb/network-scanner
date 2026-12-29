@@ -44,12 +44,6 @@ jobs:
       # Builds the release variant (R8 + resource shrinking) WITHOUT signing —
       # no keystore secrets needed. Catches minification/ProGuard regressions on
       # every PR instead of only at tag-cut time.
-      - name: Build debug APK
-        run: ./gradlew assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-debug
-          path: app/build/outputs/apk/debug/*.apk
+      - name: Build release APK (unsigned, validates R8)
+        run: ./gradlew assembleRelease
 
