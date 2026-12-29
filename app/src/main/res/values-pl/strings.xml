@@ -10,7 +10,7 @@
     <!-- Scan states -->
     <string name="scanning">Skanowanie sieci…</string>
     <string name="scan_complete">Skanowanie zakończone</string>
-    <string name="devices_found">Znaleziono %d urządzeń</string>
+    <string name="devices_found">Znalezione urządzenia: %d</string>
     <string name="pull_to_refresh">Pociągnij, aby odswieżyć</string>
 
     <!-- Initial state -->
@@ -29,7 +29,7 @@
     <string name="mac_address">MAC: %s</string>
     <string name="hostname">Nazwa hosta: %s</string>
     <string name="last_seen">Ostatnio aktywny: %s</string>
-    <string name="this_device">o urządzenie</string>
+    <string name="this_device">To urządzenie</string>
 
     <!-- Empty states -->
     <string name="no_devices_title">Nie znaleziono urządzeń</string>
@@ -63,8 +63,8 @@
     <string name="action_open_settings">Open Settings</string>
 
     <!-- Theme -->
-    <string name="theme_light">Light</string>
-    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Jasny</string>
+    <string name="theme_dark">Ciemny</string>
     <string name="theme_system">System</string>
 
     <!-- Content descriptions -->
@@ -141,24 +141,24 @@
     <string name="interface_option_format">%1$s (%2$s) - %3$s</string>
 
     <!-- Settings Screen -->
-    <string name="settings_title">Settings</string>
+    <string name="settings_title">Ustawienia</string>
 
     <!-- Preference Categories -->
-    <string name="pref_category_appearance">Appearance</string>
-    <string name="pref_category_scanning">Scanning</string>
+    <string name="pref_category_appearance">Wygląd</string>
+    <string name="pref_category_scanning">Skanowanie</string>
     <string name="pref_category_data">Data</string>
-    <string name="pref_category_about">About</string>
+    <string name="pref_category_about">O aplikacji</string>
 
     <!-- Appearance Preferences -->
-    <string name="pref_theme_title">Theme</string>
-    <string name="pref_language_title">Language</string>
-    <string name="language_system_default">System default</string>
-    <string name="pref_dynamic_colors_title">Dynamic Colors</string>
-    <string name="pref_dynamic_colors_summary">Use colors from your wallpaper (Android 12+)</string>
+    <string name="pref_theme_title">Motyw</string>
+    <string name="pref_language_title">Język</string>
+    <string name="language_system_default">Domyślne systemowe</string>
+    <string name="pref_dynamic_colors_title">Dynamiczne kolory</string>
+    <string name="pref_dynamic_colors_summary">Użyj kolorów twojej tapety (Android 12+)</string>
 
     <!-- Scanning Preferences -->
-    <string name="pref_auto_scan_title">Auto-scan on Start</string>
-    <string name="pref_auto_scan_summary">Automatically start scanning when app opens</string>
+    <string name="pref_auto_scan_title">Automatyczny skan przy starcie</string>
+    <string name="pref_auto_scan_summary">Automatycznie skanuje przy otworzeniu aplikacji</string>
     <string name="pref_scan_timeout_title">Scan Timeout</string>
     <string name="pref_neighbor_source_title">MAC address access</string>
     <string name="pref_neighbor_source_summary">Android 10+ hides other devices\' MAC addresses from apps. Read them through Shizuku or root instead.</string>
@@ -180,9 +180,9 @@
     <string name="pref_clear_history_summary">Remove all saved device information</string>
 
     <!-- About Preferences -->
-    <string name="pref_version_title">Version</string>
-    <string name="pref_privacy_title">Privacy Policy</string>
-    <string name="pref_privacy_summary">How your data is handled</string>
+    <string name="pref_version_title">Wersja</string>
+    <string name="pref_privacy_title">Polityka prywatności</string>
+    <string name="pref_privacy_summary">Jak przetwarzane są twoje dane</string>
 
     <!-- Dialogs -->
     <string name="dialog_clear_cache_title">Clear Cache?</string>
@@ -214,8 +214,8 @@
     <string name="neighbor_status_waiting">Waiting for access…</string>
 
     <!-- Accessibility - Content Descriptions -->
-    <string name="cd_settings_button">Open settings</string>
-    <string name="cd_theme_button">Change theme</string>
+    <string name="cd_settings_button">Otwórz ustawienia</string>
+    <string name="cd_theme_button">Zmień motyw</string>
     <string name="cd_refresh_button">Refresh device list</string>
     <string name="cd_device_online">Device is online</string>
     <string name="cd_device_offline">Device is offline</string>
@@ -244,15 +244,15 @@
     <string name="action_save">Save</string>
 
     <!-- Custom Ports -->
-    <string name="custom_ports">Custom Ports</string>
-    <string name="add_port">Add Port</string>
-    <string name="add_custom_port">Add Custom Port</string>
-    <string name="port_number">Port Number</string>
-    <string name="service_name">Service Name</string>
-    <string name="action_add">Add</string>
-    <string name="delete_port">Delete port</string>
-    <string name="no_custom_ports">No custom ports configured</string>
-    <string name="tap_add_to_create">Tap + to add custom ports to scan</string>
+    <string name="custom_ports">Własne porty</string>
+    <string name="add_port">Dodaj port</string>
+    <string name="add_custom_port">Dodaj własny port</string>
+    <string name="port_number">Numer portu</string>
+    <string name="service_name">Nazwa usługi</string>
+    <string name="action_add">Dodaj</string>
+    <string name="delete_port">Usuń port</string>
+    <string name="no_custom_ports">Nie skonfigurowano własnych portów</string>
+    <string name="tap_add_to_create">Naciśnij + żeby dodać własne porty do skanowania</string>
 
     <!-- Full Port Scan -->
     <string name="full_scan">Full Scan</string>
@@ -262,11 +262,11 @@
     <string name="action_start">Start</string>
 
     <!-- Settings - Custom Ports -->
-    <string name="pref_custom_ports_title">Custom Ports</string>
-    <string name="pref_custom_ports_summary">Manage ports to scan during deep scan</string>
+    <string name="pref_custom_ports_title">Własne porty</string>
+    <string name="pref_custom_ports_summary">Zarządaj portami skanowanymi podczas głebokiego skanowania</string>
 
     <!-- Device Icon Selection -->
-    <string name="choose_device_icon">Choose Device Icon</string>
+    <string name="choose_device_icon">Wybierz ikone urządzenia</string>
 
     <!-- Network scanner progress -->
     <string name="checking_network_connectivity">Checking network connectivity…</string>
