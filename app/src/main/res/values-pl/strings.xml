@@ -11,11 +11,11 @@
     <string name="scanning">Skanowanie sieci…</string>
     <string name="scan_complete">Skanowanie zakończone</string>
     <string name="devices_found">Znalezione urządzenia: %d</string>
-    <string name="pull_to_refresh">Pociągnij, aby odswieżyć</string>
+    <string name="pull_to_refresh">Pociągnij, aby odświeżyć</string>
 
     <!-- Initial state -->
     <string name="initial_scan_title">Przeskanuj swoją sieć</string>
-    <string name="initial_scan_message">Odkryj wszystkie urządzenia, połączone z twoją siecią WiFi</string>
+    <string name="initial_scan_message">Odkryj wszystkie urządzenia, połączone z twoją siecią Wi-Fi</string>
     <string name="action_scan_network">Skanuj sieć</string>
 
     <!-- Device sections -->
@@ -33,7 +33,7 @@
 
     <!-- Empty states -->
     <string name="no_devices_title">Nie znaleziono urządzeń</string>
-    <string name="no_devices_message">Upewnij się, że masz połączenie z siecią WiFi i spróbuj ponownie.</string>
+    <string name="no_devices_message">Upewnij się, że masz połączenie z siecią Wi-Fi i spróbuj ponownie.</string>
     <string name="no_wifi_title">Brak połączenia z siecią</string>
     <string name="no_wifi_message">Nie znaleziono aktywnych połączeń sieciowych. Połącz się z siecią i spróbuj ponownie.</string>
     <string name="no_active_interfaces">Brak aktywnych połączeń</string>
@@ -48,64 +48,64 @@
     
     <!-- Errors -->
     <string name="error_scan_failed">Skanowanie nie powiodło się: %s</string>
-    <string name="error_permission_denied">Odmowa permisji</string>
+    <string name="error_permission_denied">Odmowa dostępu</string>
     <string name="error_no_network">Brak połączenia z siecią</string>
 
     <!-- Permissions -->
     <string name="permission_location_title">Ulepsz skanowanie</string>
-    <string name="permission_location_message">Location permission is needed to access WiFi information for network scanning.</string>
-    <string name="permission_optional_message">Granting location permission can help discover more devices and show accurate network information. This is optional - the app will work without it.</string>
-    <string name="permission_nearby_title">Nearby Devices Permission</string>
-    <string name="permission_nearby_message">This permission allows the app to discover nearby devices on your network.</string>
-    <string name="grant_permission">Grant Permission</string>
-    <string name="skip">Skip</string>
-    <string name="permission_local_network_denied">Nearby devices permission is required to scan your local network.</string>
-    <string name="action_open_settings">Open Settings</string>
+    <string name="permission_location_message">Uprawnienie do lokalizacji jest wymagane, aby uzyskać dostęp do informacji o sieci Wi-Fi na potrzeby skanowania.</string>
+    <string name="permission_optional_message">Przyznanie uprawnień o lokalizacji, może pomóc odkryć więcej urządzeń oraz pokazać dokładne informacje o sieci - aplikacja będzie działać bez niej.</string>
+    <string name="permission_nearby_title">Uprawnienia do urządzeń w pobliżu</string>
+    <string name="permission_nearby_message">To uprawnienie pozwala aplikacji odkryć urządzenia w pobliżu twojej sieci.</string>
+    <string name="grant_permission">Przyznanie uprawnień</string>
+    <string name="skip">Pomiń</string>
+    <string name="permission_local_network_denied">Uprawnienie do urządzeń w pobliżu jest potrzebne aby przeskanować twoją lokalną sieć.</string>
+    <string name="action_open_settings">Otwórz ustawienia</string>
 
     <!-- Theme -->
     <string name="theme_light">Jasny</string>
     <string name="theme_dark">Ciemny</string>
-    <string name="theme_system">System</string>
+    <string name="theme_system">Systemowy</string>
 
     <!-- Content descriptions -->
-    <string name="cd_device_icon">Device type icon</string>
-    <string name="cd_scan_button">Start network scan</string>
-    <string name="cd_device_status">Device status indicator</string>
+    <string name="cd_device_icon">Typ ikony urządzenia</string>
+    <string name="cd_scan_button">Zacznij skan sieci</string>
+    <string name="cd_device_status">Wskaźnik stanu urządzenia</string>
 
     <!-- Device Detail Screen -->
-    <string name="device_details">Device Details</string>
-    <string name="section_identity">Identity</string>
-    <string name="section_network">Network</string>
-    <string name="deep_scan_results">Deep Scan Results</string>
-    <string name="open_ports">Open Ports</string>
+    <string name="device_details">Szczegóły urządzenia</string>
+    <string name="section_identity">Identyfikacja</string>
+    <string name="section_network">Sieć</string>
+    <string name="deep_scan_results">Wyniki głębokiego skanowania</string>
+    <string name="open_ports">Otwarte porty</string>
 
     <!-- Labels -->
-    <string name="label_ip_address">IP Address</string>
-    <string name="label_mac_address">MAC Address</string>
-    <string name="label_mac_address_randomized">MAC Address (randomized)</string>
-    <string name="label_vendor">Vendor</string>
-    <string name="label_latency">Latency</string>
-    <string name="label_hostname">Hostname</string>
-    <string name="label_netbios_name">NetBIOS Name</string>
-    <string name="label_services">Services</string>
-    <string name="label_discovered_via">Discovered via</string>
-    <string name="label_detected_os">Detected OS</string>
-    <string name="label_scan_duration">Scan Duration</string>
-    <string name="label_friendly_name">Friendly Name</string>
+    <string name="label_ip_address">Adres IP</string>
+    <string name="label_mac_address">Adres MAC</string>
+    <string name="label_mac_address_randomized">Adres MAC (losowy)</string>
+    <string name="label_vendor">Producent</string>
+    <string name="label_latency">Opóźnienie</string>
+    <string name="label_hostname">Nazwa hosta</string>
+    <string name="label_netbios_name">Nazwa NetBIOS</string>
+    <string name="label_services">Usługi</string>
+    <string name="label_discovered_via">Wykryto przez</string>
+    <string name="label_detected_os">Wykryty system</string>
+    <string name="label_scan_duration">Czas trwania skanu</string>
+    <string name="label_friendly_name">Przyjazna nazwa</string>
     <string name="label_model">Model</string>
-    <string name="label_serial_number">Serial Number</string>
-    <string name="label_os_hint">OS Hint (TTL)</string>
-    <string name="label_workgroup">Workgroup</string>
-    <string name="label_upnp_type">UPnP Type</string>
-    <string name="label_web_interface">Web Interface</string>
+    <string name="label_serial_number">Numer seryjny</string>
+    <string name="label_os_hint">Sugerowany system (TTL)</string>
+    <string name="label_workgroup">Grupa robocza</string>
+    <string name="label_upnp_type">Typ UPnP</string>
+    <string name="label_web_interface">Interfejs Webowy</string>
 
     <!-- Discovery methods, shown in the "Discovered via" row -->
-    <string name="discovered_via_arp_cache">ARP cache</string>
+    <string name="discovered_via_arp_cache">Pamięć podręczna ARP</string>
     <string name="discovered_via_ping" translatable="false">Ping</string>
     <string name="discovered_via_mdns" translatable="false">mDNS</string>
     <string name="discovered_via_ssdp" translatable="false">SSDP</string>
     <string name="discovered_via_netbios" translatable="false">NetBIOS</string>
-    <string name="discovered_via_manual">Manual</string>
+    <string name="discovered_via_manual">Ręcznie</string>
 
     <!-- TTL-based OS hints -->
     <string name="ttl_hint_unix">%d (Linux/Android/iOS)</string>
@@ -113,31 +113,31 @@
     <string name="ttl_hint_network">%d (Router/Switch)</string>
 
     <!-- Fallbacks -->
-    <string name="port_service_unknown">Unknown</string>
-    <string name="cd_open_in_browser">Open in browser</string>
+    <string name="port_service_unknown">Nieznany</string>
+    <string name="cd_open_in_browser">Otwórz w przeglądarce</string>
 
     <!-- Deep Scan States -->
-    <string name="tap_to_deep_scan">Tap to start a deep scan</string>
-    <string name="start_deep_scan">Start Deep Scan</string>
-    <string name="no_open_ports">No open ports found</string>
-    <string name="scan_failed">Scan failed</string>
-    <string name="device_offline">Device is offline</string>
+    <string name="tap_to_deep_scan">Naciśnij, aby zacząć głęboki skan</string>
+    <string name="start_deep_scan">Rozpocznij głęboki skan</string>
+    <string name="no_open_ports">Nie znaleziono otwartych portów</string>
+    <string name="scan_failed">Błąd skanowania</string>
+    <string name="device_offline">Urządzenie jest offline</string>
 
     <!-- Actions -->
-    <string name="action_cancel">Cancel</string>
-    <string name="action_copy">Copy</string>
-    <string name="copied_to_clipboard">Copied to clipboard</string>
-    <string name="action_clear">Clear</string>
+    <string name="action_cancel">Anuluj</string>
+    <string name="action_copy">Kopiuj</string>
+    <string name="copied_to_clipboard">Skopiowano do schowka</string>
+    <string name="action_clear">Wyczyść</string>
 
     <!-- Status -->
     <string name="status_online">Online</string>
     <string name="status_offline">Offline</string>
 
     <!-- Format strings -->
-    <string name="latency_ms">%dms</string>
-    <string name="confidence_percent">%d%% confidence</string>
-    <string name="duration_seconds">%.1fs</string>
-    <string name="action_retry">Retry</string>
+    <string name="latency_ms">%d ms</string>
+    <string name="confidence_percent">%d%% pewności</string>
+    <string name="duration_seconds">%.1f s</string>
+    <string name="action_retry">Ponów</string>
     <string name="interface_option_format">%1$s (%2$s) - %3$s</string>
 
     <!-- Settings Screen -->
@@ -146,7 +146,7 @@
     <!-- Preference Categories -->
     <string name="pref_category_appearance">Wygląd</string>
     <string name="pref_category_scanning">Skanowanie</string>
-    <string name="pref_category_data">Data</string>
+    <string name="pref_category_data">Dane</string>
     <string name="pref_category_about">O aplikacji</string>
 
     <!-- Appearance Preferences -->
@@ -159,25 +159,25 @@
     <!-- Scanning Preferences -->
     <string name="pref_auto_scan_title">Automatyczny skan przy starcie</string>
     <string name="pref_auto_scan_summary">Automatycznie skanuje przy otworzeniu aplikacji</string>
-    <string name="pref_scan_timeout_title">Scan Timeout</string>
-    <string name="pref_neighbor_source_title">MAC address access</string>
-    <string name="pref_neighbor_source_summary">Android 10+ hides other devices\' MAC addresses from apps. Read them through Shizuku or root instead.</string>
+    <string name="pref_scan_timeout_title">Limit czasu skanowania</string>
+    <string name="pref_neighbor_source_title">Dostęp adresu MAC</string>
+    <string name="pref_neighbor_source_summary">Android 10+ ukrywa adresy MAC innych urządzeń. Przeczytaj je przez Shizuku lub root.</string>
 
     <!-- Timeout options -->
-    <string name="timeout_fast">Fast (3 seconds)</string>
-    <string name="timeout_normal">Normal (5 seconds)</string>
-    <string name="timeout_thorough">Thorough (10 seconds)</string>
+    <string name="timeout_fast">Szybki (3 sekundy)</string>
+    <string name="timeout_normal">Normalny (5 sekund)</string>
+    <string name="timeout_thorough">Dokładny (10 sekund)</string>
 
     <!-- MAC address access options -->
-    <string name="neighbor_source_none">Off</string>
+    <string name="neighbor_source_none">Wyłączone</string>
     <string name="neighbor_source_shizuku" translatable="false">Shizuku</string>
     <string name="neighbor_source_root">Root</string>
 
     <!-- Data Preferences -->
-    <string name="pref_clear_cache_title">Clear Cache</string>
-    <string name="pref_clear_cache_summary">Clear temporary scan data</string>
-    <string name="pref_clear_history_title">Clear Device History</string>
-    <string name="pref_clear_history_summary">Remove all saved device information</string>
+    <string name="pref_clear_cache_title">Wyczyść pamięć podręczną</string>
+    <string name="pref_clear_cache_summary">Wyczyść tymczasowe dane skanu</string>
+    <string name="pref_clear_history_title">Wyczyść historię urządzenia</string>
+    <string name="pref_clear_history_summary">Usuń wszystkie zapisane informacje o urządzeniu</string>
 
     <!-- About Preferences -->
     <string name="pref_version_title">Wersja</string>
@@ -185,63 +185,63 @@
     <string name="pref_privacy_summary">Jak przetwarzane są twoje dane</string>
 
     <!-- Dialogs -->
-    <string name="dialog_clear_cache_title">Clear Cache?</string>
-    <string name="dialog_clear_cache_message">This will clear all temporary scan data. Your device history will be preserved.</string>
-    <string name="dialog_clear_history_title">Clear Device History?</string>
-    <string name="dialog_clear_history_message">This will remove all saved device information including custom names. This action cannot be undone.</string>
-    <string name="dialog_about_title">About Network Scanner</string>
-    <string name="dialog_about_message" formatted="false">Network Scanner is a powerful tool for discovering and analyzing devices on your local network.\n\nDeveloped with care for your privacy. All scanning happens locally on your device.\n\n⚠️ Note: Device detection and port scanning are not 100% accurate. Results may vary based on network conditions and device configurations.\n\nGPL-3.0 License</string>
-    <string name="view_on_github">View on GitHub</string>
+    <string name="dialog_clear_cache_title">Wyczyścić pamięć podręczną?</string>
+    <string name="dialog_clear_cache_message">To wyczyści całą tymczasową pamięć skanowania. Twoja historia urządzenia zostanie zachowana.</string>
+    <string name="dialog_clear_history_title">Wyczyścić historię urządzenia?</string>
+    <string name="dialog_clear_history_message">To usunie całą zapisaną informację o urządzeniu wliczając własne nazwy. Ta akcja nie może zostać cofnięta.</string>
+    <string name="dialog_about_title">O Network Scanner</string>
+    <string name="dialog_about_message" formatted="false">Network Scanner to potężne narzędzie do odkrywania i analizy urządzeń w twojej sieci lokalnej.\n\nStworzone z troską o twoją prywatność. Wszystkie skany dzieją się lokalnie na twoim urządzeniu.\n\n⚠️ Uwaga: Wykryte urządzenia i przeskanowane porty nie są w 100% poprawne. Wyniki mogą różnić się na podstawie kondycji sieci oraz konfiguracji urządzenia.\n\nLicencja GPL-3.0</string>
+    <string name="view_on_github">Zobacz na GitHubie</string>
     <string name="github_url">https://github.com/usamaiqb/network-scanner</string>
-    <string name="deep_scan_disclaimer">Port and OS detection are estimates and may not be fully accurate</string>
-    <string name="dialog_privacy_title">Privacy Policy</string>
-    <string name="dialog_privacy_message">Network Scanner respects your privacy:\n\n• No data collection: All scan results stay on your device\n• No ads or tracking\n• No internet permission required for scanning\n\nLocation permission is only used to access WiFi information as required by Android, not for tracking your location.</string>
-    <string name="dialog_theme_restart_title">Theme Changed</string>
-    <string name="dialog_theme_restart_message">Dynamic color changes will take full effect after restarting the app.</string>
+    <string name="deep_scan_disclaimer">Porty oraz wykrywane systemy są szacowane i mogą nie być w pełni poprawne</string>
+    <string name="dialog_privacy_title">Polityka prywatności</string>
+    <string name="dialog_privacy_message">Network Scanner szanuje twoją prywatność:\n\n• Brak gromadzenia danych: Wszystkie wyniki skanów zostają na twoim urządzeniu\n• Brak reklam oraz śledzenia\n• Brak wymaganego uprawnienia do internetu dla skanowania\n\nUprawnienia do lokalizacji są tylko używane do dostępu informacji Wi-Fi jak wymaga to Android, nie dla śledzenia twojej lokalizacji.</string>
+    <string name="dialog_theme_restart_title">Motyw zmieniony</string>
+    <string name="dialog_theme_restart_message">Zmiana dynamicznych kolorów zacznie w pełni działać po ponownym uruchomieniu aplikacji.</string>
 
     <!-- Toast Messages -->
-    <string name="cache_cleared">Cache cleared successfully</string>
-    <string name="history_cleared">Device history cleared</string>
-    <string name="neighbor_source_shizuku_unavailable">Shizuku is not running or permission was denied</string>
-    <string name="neighbor_source_root_unavailable">Root access was denied</string>
-    <string name="neighbor_status_ready">Ready</string>
-    <string name="neighbor_status_shizuku_will_prompt">Shizuku will ask for permission</string>
-    <string name="neighbor_status_shizuku_denied">Permission denied. Allow it in the Shizuku app</string>
-    <string name="neighbor_status_shizuku_outdated">Shizuku needs to be updated</string>
-    <string name="neighbor_status_shizuku_not_running">Shizuku is not running</string>
-    <string name="neighbor_status_root_will_prompt">Your root manager will ask for access</string>
-    <string name="neighbor_status_root_not_found">Root not detected on this device</string>
-    <string name="neighbor_status_waiting">Waiting for access…</string>
+    <string name="cache_cleared">Pomyślnie wyczyszczono pamięć podręczną</string>
+    <string name="history_cleared">Wyczyszczono historię urządzenia</string>
+    <string name="neighbor_source_shizuku_unavailable">Shizuku nie jest uruchomiony lub odrzucono uprawnienia</string>
+    <string name="neighbor_source_root_unavailable">Dostęp Root został odrzucony</string>
+    <string name="neighbor_status_ready">Gotowy</string>
+    <string name="neighbor_status_shizuku_will_prompt">Shizuku zapyta o uprawnienia</string>
+    <string name="neighbor_status_shizuku_denied">Odmowa dostępu. Zezwól je w aplikacji Shizuku</string>
+    <string name="neighbor_status_shizuku_outdated">Shizuku musi zostać zaktualizowany</string>
+    <string name="neighbor_status_shizuku_not_running">Shizuku nie jest uruchomiony</string>
+    <string name="neighbor_status_root_will_prompt">Twój menadżer roota zapyta o dostęp</string>
+    <string name="neighbor_status_root_not_found">Root nie został wykryty na tym urządzeniu</string>
+    <string name="neighbor_status_waiting">Wyczekiwanie na dostęp…</string>
 
     <!-- Accessibility - Content Descriptions -->
     <string name="cd_settings_button">Otwórz ustawienia</string>
     <string name="cd_theme_button">Zmień motyw</string>
-    <string name="cd_refresh_button">Refresh device list</string>
-    <string name="cd_device_online">Device is online</string>
-    <string name="cd_device_offline">Device is offline</string>
-    <string name="cd_navigate_back">Navigate back</string>
-    <string name="cd_selected">Selected</string>
-    <string name="cd_start_deep_scan">Start deep scan for this device</string>
-    <string name="cd_cancel_scan">Cancel current scan</string>
-    <string name="cd_empty_state_icon">No devices illustration</string>
-    <string name="cd_network_info">Network information</string>
-    <string name="cd_interface_selector">Select network interface</string>
-    <string name="cd_port_status">Port %1$d is %2$s</string>
+    <string name="cd_refresh_button">Odśwież listę urządzeń</string>
+    <string name="cd_device_online">Urządzenie jest online</string>
+    <string name="cd_device_offline">Urządzenie jest offline</string>
+    <string name="cd_navigate_back">Wróć</string>
+    <string name="cd_selected">Wybrane</string>
+    <string name="cd_start_deep_scan">Zacznij głęboki skan dla tego urządzenia</string>
+    <string name="cd_cancel_scan">Anuluj teraźniejszy skan</string>
+    <string name="cd_empty_state_icon">Ilustracja braku urządzenia</string>
+    <string name="cd_network_info">Informacje o sieci</string>
+    <string name="cd_interface_selector">Wybierz połączenie</string>
+    <string name="cd_port_status">Port %1$d to %2$s</string>
 
     <!-- Device list accessibility -->
     <string name="cd_device_item">%1$s, %2$s, IP %3$s</string>
-    <string name="cd_device_current">This is your current device</string>
-    <string name="cd_section_header">%1$s section with %2$d devices</string>
+    <string name="cd_device_current">To twoje aktualne urządzenie</string>
+    <string name="cd_section_header">%1$s sekcja z %2$d urządzeniem</string>
 
     <!-- Deep scan progress -->
-    <string name="deep_scan_port_progress">%1$d/%2$d ports</string>
-    <string name="deep_scan_open_count">%d open</string>
+    <string name="deep_scan_port_progress">%1$d/%2$d porty</string>
+    <string name="deep_scan_open_count">Otwarte: %d</string>
 
     <!-- Custom Device Names -->
-    <string name="edit_device_name">Edit Device Name</string>
-    <string name="edit_device_name_hint">Give this device a custom name to easily identify it</string>
-    <string name="device_name">Device Name</string>
-    <string name="action_save">Save</string>
+    <string name="edit_device_name">Edytuj nazwę urządzenia</string>
+    <string name="edit_device_name_hint">Nadaj temu urządzeniu własną nazwę, by łatwo je rozpoznać</string>
+    <string name="device_name">Nazwa urządzenia</string>
+    <string name="action_save">Zapisz</string>
 
     <!-- Custom Ports -->
     <string name="custom_ports">Własne porty</string>
@@ -252,37 +252,37 @@
     <string name="action_add">Dodaj</string>
     <string name="delete_port">Usuń port</string>
     <string name="no_custom_ports">Nie skonfigurowano własnych portów</string>
-    <string name="tap_add_to_create">Naciśnij + żeby dodać własne porty do skanowania</string>
+    <string name="tap_add_to_create">Naciśnij +, żeby dodać własne porty do skanowania</string>
 
     <!-- Full Port Scan -->
-    <string name="full_scan">Full Scan</string>
-    <string name="full_port_scan">Full Port Scan</string>
-    <string name="full_scan_warning">This will scan all 65,535 ports on this device. This may take several minutes and generate significant network traffic.</string>
-    <string name="full_scan_details">• Scan time: 1–3 minutes\n• Network intensive\n• May be detected by security systems</string>
-    <string name="action_start">Start</string>
+    <string name="full_scan">Pełny skan</string>
+    <string name="full_port_scan">Pełny skan portu</string>
+    <string name="full_scan_warning">To przeskanuje wszystkie 65 535 portów na tym urządzeniu. To może zająć kilka minut i wygenerować znaczący ruch w sieci.</string>
+    <string name="full_scan_details">• Czas skanu: 1–3 minuty\n• Duże obciążenie sieci\n• Może być wykryte przez systemy bezpieczeństwa</string>
+    <string name="action_start">Rozpocznij</string>
 
     <!-- Settings - Custom Ports -->
     <string name="pref_custom_ports_title">Własne porty</string>
-    <string name="pref_custom_ports_summary">Zarządaj portami skanowanymi podczas głebokiego skanowania</string>
+    <string name="pref_custom_ports_summary">Zarządzaj portami skanowanymi podczas głębokiego skanowania</string>
 
     <!-- Device Icon Selection -->
-    <string name="choose_device_icon">Wybierz ikone urządzenia</string>
+    <string name="choose_device_icon">Wybierz ikonę urządzenia</string>
 
     <!-- Network scanner progress -->
-    <string name="checking_network_connectivity">Checking network connectivity…</string>
-    <string name="classifying_devices">Classifying devices</string>
-    <string name="identifying_devices">Identifying devices…</string>
-    <string name="resolving_netbios_names">Resolving NetBIOS names</string>
-    <string name="finding_upnp_devices">Finding UPnP devices…</string>
-    <string name="discovering_services">Discovering services…</string>
-    <string name="getting_device_information">Getting device information…</string>
-    <string name="scanning_network">Scanning network…</string>
-    <string name="reading_arp_cache">Reading ARP cache…</string>
-    <string name="analyzing_port">Analyzing port %1$d…</string>
-    <string name="scanning_ports">Scanning ports…</string>
-    <string name="scanning_port">Scanning port %1$d…</string>
-    <string name="scanned_addresses_progress">Scanned %1$d/%2$d addresses</string>
-    <string name="detecting_os">Detecting OS…</string>
+    <string name="checking_network_connectivity">Sprawdzam łączność sieci…</string>
+    <string name="classifying_devices">Klasyfikowanie urządzeń</string>
+    <string name="identifying_devices">Identyfikowanie urządzeń…</string>
+    <string name="resolving_netbios_names">Rozwiązywanie nazw NetBIOS</string>
+    <string name="finding_upnp_devices">Znajdywanie urządzeń UPnP…</string>
+    <string name="discovering_services">Odkrywanie usług…</string>
+    <string name="getting_device_information">Pobieranie informacji urządzenia…</string>
+    <string name="scanning_network">Skanowanie sieci…</string>
+    <string name="reading_arp_cache">Czytanie pamięci podręcznej ARP…</string>
+    <string name="analyzing_port">Analizowanie portu %1$d…</string>
+    <string name="scanning_ports">Skanowanie portów…</string>
+    <string name="scanning_port">Skanowanie portu %1$d…</string>
+    <string name="scanned_addresses_progress">Przeskanowano %1$d/%2$d adresów</string>
+    <string name="detecting_os">Wykrywanie systemu…</string>
 
 </resources>
 
