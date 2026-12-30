@@ -106,6 +106,7 @@ The APK is written to `app/build/outputs/apk/debug/`. See [CONTRIBUTING.md](CONT
 | فارسی | ████████████ 100% |
 | Français | ████████████ 100% |
 | Italiano | ████████████ 100% |
+| Polski | ████████████ 100% |
 | Română | ████████████ 100% |
 | Русский | ████████████ 100% |
 | Türkçe | ████████████ 100% |
